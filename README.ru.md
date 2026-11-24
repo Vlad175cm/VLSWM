@@ -20,11 +20,19 @@
 
 | Лаунчер, чёрная тема | Лаунчер, белая тема |
 |---|---|
-| ![Лаунчер, чёрная тема](assets/screenshots/launcher-black.png) | ![Лаунчер, белая тема](assets/screenshots/launcher-white.png) |
+| ![Лаунчер с запросом, чёрная тема](assets/screenshots/launcher-black.png) | ![Лаунчер с запросом, белая тема](assets/screenshots/launcher-white.png) |
+
+| Переключатель окон, чёрная тема | Переключатель окон, белая тема |
+|---|---|
+| ![Переключатель окон, чёрная тема](assets/screenshots/switcher-dark.png) | ![Переключатель окон, белая тема](assets/screenshots/switcher-white.png) |
 
 | Карточки уведомлений | Панель уведомлений |
 |---|---|
 | ![Карточки уведомлений](assets/screenshots/notifications-cards.png) | ![Панель уведомлений](assets/screenshots/notifications-panel.png) |
+
+| OSD, чёрная тема | OSD, белая тема |
+|---|---|
+| ![OSD, чёрная тема](assets/screenshots/osd-dark.png) | ![OSD, белая тема](assets/screenshots/osd-white.png) |
 
 ## Dotfiles (личное окружение)
 
@@ -251,6 +259,14 @@ vlswm — мой демон уведомлений: владеет `org.freedesk
 ## Экран блокировки
 
 `SUPER+L` блокирует сессию. Экран блокировки использует QML моей SDDM-темы (`/usr/share/sddm/themes/vlswm`); если тема не установлена — встроенную копию в `/usr/share/vlswm/lock`. Пароль проверяется через PAM (`/etc/pam.d/vlswm-lock`), как в SDDM; если файла нет, используется `system-auth`. `T` / `Ctrl+T` переключают палитру, `Ctrl+Shift+P/R/S` выключают, перезагружают или усыпляют. Пока экран заблокирован, кейбиндинги VLSWM отключены, все окна скрыты.
+
+| Экран блокировки, чёрная тема | Экран блокировки, белая тема |
+|---|---|
+| ![Экран блокировки, чёрная тема](assets/screenshots/lock-dark.png) | ![Экран блокировки, белая тема](assets/screenshots/lock-light.png) |
+
+| Ввод пароля, чёрная тема | Ввод пароля, белая тема |
+|---|---|
+| ![Ввод пароля, чёрная тема](assets/screenshots/lock-typing-dark.png) | ![Ввод пароля, белая тема](assets/screenshots/lock-typing-light.png) |
 
 ## Переключатель окон
 

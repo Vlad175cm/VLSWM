@@ -20,11 +20,19 @@ This is my personal Wayland shell on **wlroots 0.20**, for Arch Linux and Arch-b
 
 | Launcher, black theme | Launcher, white theme |
 |---|---|
-| ![Launcher, black theme](assets/screenshots/launcher-black.png) | ![Launcher, white theme](assets/screenshots/launcher-white.png) |
+| ![Launcher with a query, black theme](assets/screenshots/launcher-black.png) | ![Launcher with a query, white theme](assets/screenshots/launcher-white.png) |
+
+| Window switcher, black theme | Window switcher, white theme |
+|---|---|
+| ![Window switcher, black theme](assets/screenshots/switcher-dark.png) | ![Window switcher, white theme](assets/screenshots/switcher-white.png) |
 
 | Notification cards | Notifications panel |
 |---|---|
 | ![Notification cards](assets/screenshots/notifications-cards.png) | ![Notifications panel](assets/screenshots/notifications-panel.png) |
+
+| OSD, black theme | OSD, white theme |
+|---|---|
+| ![OSD, black theme](assets/screenshots/osd-dark.png) | ![OSD, white theme](assets/screenshots/osd-white.png) |
 
 ## Dotfiles (personal environment)
 
@@ -251,6 +259,14 @@ Only one notification daemon can own the name: stop `mako`, `dunst` or another d
 ## Lock screen
 
 `SUPER+L` locks the session. The lock screen reuses the QML from my SDDM theme (`/usr/share/sddm/themes/vlswm`); if the theme is not installed, it uses the embedded copy in `/usr/share/vlswm/lock`. The password is checked through PAM (`/etc/pam.d/vlswm-lock`), exactly like SDDM; if that file is missing, it falls back to `system-auth`. `T` / `Ctrl+T` toggle the palette, `Ctrl+Shift+P/R/S` power off, reboot or suspend. While the screen is locked, VLSWM keybindings are disabled and all windows are hidden.
+
+| Lock screen, black theme | Lock screen, white theme |
+|---|---|
+| ![Lock screen, black theme](assets/screenshots/lock-dark.png) | ![Lock screen, white theme](assets/screenshots/lock-light.png) |
+
+| Typing the password, black theme | Typing the password, white theme |
+|---|---|
+| ![Typing the password, black theme](assets/screenshots/lock-typing-dark.png) | ![Typing the password, white theme](assets/screenshots/lock-typing-light.png) |
 
 ## Window switcher
 
