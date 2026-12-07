@@ -38,7 +38,7 @@
 
 Папка `dots/` — моё личное окружение, настроенное под то, как я реально пользуюсь VLSWM: мои конфиги Neovim (`dots/nvim`), btop (`dots/btop`) и cava (`dots/cava`), всё монохромное и следует теме VLSWM, плюс user-сервис `vlswm-theme-watch`, который держит btop и cava в синхроне с `SUPER+T`.
 
-`install.sh` спрашивает, ставить ли их, и всё заменённое переносит в каталог `.backup` с датой. Это окружение, которым пользуюсь лично я (Zen, yazi, полноценный Neovim). Если ты его ставишь, ты получаешь мою настройку, а не универсальный дефолт.
+`install.sh` спрашивает, ставить ли их, и всё заменённое переносит в каталог `.backup` с датой. Это окружение, которым пользуюсь лично я (Firefox, yazi, полноценный Neovim). Если ты его ставишь, ты получаешь мою настройку, а не универсальный дефолт.
 
 | Neovim, чёрная тема | Neovim, белая тема |
 |---|---|
@@ -71,7 +71,7 @@
 
 ## Мой браузер
 
-Для vlswm я использую и рекомендую **zen-browser**. Он ведёт себя предсказуемо в окне на весь экран, а меню и popup-окна корректно работают после исправлений этого релиза. В моём дефолтном конфиге он стоит на `SUPER+Z`.
+Для vlswm я использую и рекомендую **Firefox**. Он ведёт себя предсказуемо в окне на весь экран, меню и popup-окна работают корректно. В моём дефолтном конфиге он стоит на `SUPER+Z`.
 
 ## Приложения и цвета
 
@@ -90,7 +90,7 @@
 - `qt6-wayland` — Wayland-плагин Qt6; без него `vlswm-lock` не откроет окно
 - `tree-sitter-cli` — собирает парсеры для конфига Neovim (`nvim-treesitter`)
 - Шрифт `JetBrainsMono Nerd Font` (или любой другой, указанный в `[launcher] font`)
-- `zen-browser-bin` (AUR) — мой браузер; `install.sh` ставит его через `paru-bin` или `yay-bin`, спросив, какой helper использовать
+- `firefox` — мой браузер; `install.sh` ставит его из официальных репозиториев
 - `mesa` — программный OpenGL, нужен в виртуальных машинах без 3D-ускорения
 
 ## Сборка и установка
@@ -108,7 +108,7 @@ CMake сам генерирует недостающие заголовки пр
 
 Запуск из TTY или из SDDM-сессии `vlswm`. Другой конфиг: `vlswm -c /путь/к/config`.
 
-`install.sh` также спрашивает, ставить ли мои личные dotfiles из `dots/` (конфиги Neovim, btop и cava, которыми пользуюсь я), и включает user-сервис `vlswm-theme-watch`, чтобы btop и cava следовали теме VLSWM. Ещё он спрашивает, какой AUR helper использовать (`paru-bin` или `yay-bin`), и ставит через него `zen-browser-bin`. Ещё он спрашивает, ставить ли мою SDDM-тему; если да, клонирует `Vlad175cm/vlswm-sddm-theme` в `vlswm-sddm-theme/` и запускает её установщик.
+`install.sh` также спрашивает, ставить ли мои личные dotfiles из `dots/` (конфиги Neovim, btop и cava, которыми пользуюсь я), и включает user-сервис `vlswm-theme-watch`, чтобы btop и cava следовали теме VLSWM. Ещё он спрашивает, ставить ли мою SDDM-тему; если да, клонирует `Vlad175cm/vlswm-sddm-theme` в `vlswm-sddm-theme/` и запускает её установщик.
 
 ### Включить SDDM
 
@@ -154,10 +154,10 @@ record_stop = "SUPER+ALT+S"
 screenshot = "SUPER+SHIFT+A"
 clipboard = "SUPER+SHIFT+V"
 notifications = "SUPER+N"
-zen = "SUPER+Z"                 # приложение: ключ из [commands]
+firefox = "SUPER+Z"             # приложение: ключ из [commands]
 
 [commands]
-zen = "zen-browser"            # любое приложение: имя = команда
+firefox = "firefox"             # любое приложение: имя = команда
 record = "$HOME/.local/bin/vlswm-record start"
 record_stop = "$HOME/.local/bin/vlswm-record stop"
 screenshot = "$HOME/.local/bin/vlswm-screenshot"
@@ -274,7 +274,7 @@ vlswm — мой демон уведомлений: владеет `org.freedesk
 
 ## Выбор файлов
 
-GTK-приложения (Zen, LocalSend, …) открывают диалог выбора файлов через `xdg-desktop-portal`: vlswm ставит `GTK_USE_PORTAL=1` и экспортирует окружение сессии, поэтому диалог работает отдельным процессом. FileChooser-портал направлен в `xdg-desktop-portal-termfilechooser`, который открывает `yazi` в окне `foot`. `Enter` подтверждает, `Esc` отменяет; выбранный путь возвращается приложению. Для сохранения показывается короткий запрос пути в терминале.
+GTK-приложения (Firefox, LocalSend, …) открывают диалог выбора файлов через `xdg-desktop-portal`: vlswm ставит `GTK_USE_PORTAL=1` и экспортирует окружение сессии, поэтому диалог работает отдельным процессом. FileChooser-портал направлен в `xdg-desktop-portal-termfilechooser`, который открывает `yazi` в окне `foot`. `Enter` подтверждает, `Esc` отменяет; выбранный путь возвращается приложению. Для сохранения показывается короткий запрос пути в терминале.
 
 `install.sh` ставит `~/.config/xdg-desktop-portal/portals.conf`, конфиг termfilechooser и `yazi-wrapper.sh`. Сам backend — в AUR; без него портал откатывается на GTK-диалог. После изменения wrapper перезапусти портал:
 
@@ -315,7 +315,7 @@ vlswmstat --version
 | `SUPER+T` | чёрный / белый |
 | `SUPER+SPACE` | переключить раскладку (us / ru) |
 | `SUPER+E` | файловый менеджер (yazi в отдельном окне foot) |
-| `SUPER+Z` | zen-browser |
+| `SUPER+Z` | Firefox |
 | `SUPER+ALT+R` | начать запись экрана |
 | `SUPER+ALT+S` | остановить запись экрана |
 | `SUPER+ALT+M` | микрофон вкл / выкл |

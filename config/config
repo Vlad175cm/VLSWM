@@ -27,10 +27,10 @@ record_stop = "SUPER+ALT+S"
 screenshot = "SUPER+SHIFT+A"
 clipboard = "SUPER+SHIFT+V"
 notifications = "SUPER+N"
-zen = "SUPER+Z"
+firefox = "SUPER+Z"
 
 [commands]
-zen = "zen-browser"
+firefox = "firefox"
 record = "$HOME/.local/bin/vlswm-record start"
 record_stop = "$HOME/.local/bin/vlswm-record stop"
 screenshot = "$HOME/.local/bin/vlswm-screenshot"

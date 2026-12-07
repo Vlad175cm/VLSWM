@@ -38,7 +38,7 @@ This is my personal Wayland shell on **wlroots 0.20**, for Arch Linux and Arch-b
 
 The `dots/` folder is my personal environment, tuned to the way I actually use VLSWM: my Neovim (`dots/nvim`), btop (`dots/btop`) and cava (`dots/cava`) configs, all monochrome and following the VLSWM theme, plus the `vlswm-theme-watch` user service that keeps btop and cava in sync with `SUPER+T`.
 
-`install.sh` asks whether to install them and moves anything it replaces to a timestamped `.backup` directory. This is the environment I use personally (Zen browser, yazi, a full Neovim setup). If you install it, you get my setup, not a universal default.
+`install.sh` asks whether to install them and moves anything it replaces to a timestamped `.backup` directory. This is the environment I use personally (Firefox, yazi, a full Neovim setup). If you install it, you get my setup, not a universal default.
 
 | Neovim, black theme | Neovim, white theme |
 |---|---|
@@ -71,7 +71,7 @@ The `dots/` folder is my personal environment, tuned to the way I actually use V
 
 ## My browser
 
-I use **zen-browser** and recommend it for vlswm. It behaves predictably in a fullscreen window, and its menus and popups work correctly after the fixes in this release. I bound it to `SUPER+Z` in my default config.
+I use **Firefox** and recommend it for vlswm. It behaves predictably in a fullscreen window, and its menus and popups work correctly. I bound it to `SUPER+Z` in my default config.
 
 ## Apps and colors
 
@@ -90,7 +90,7 @@ I use **zen-browser** and recommend it for vlswm. It behaves predictably in a fu
 - `qt6-wayland` — Qt6 Wayland platform plugin; without it `vlswm-lock` cannot open a window
 - `tree-sitter-cli` — builds parsers for the Neovim config (`nvim-treesitter`)
 - Font `JetBrainsMono Nerd Font` (or any other set in `[launcher] font`)
-- `zen-browser-bin` (AUR) — my browser; `install.sh` installs it through `paru-bin` or `yay-bin` after asking which helper to use
+- `firefox` — my browser; `install.sh` installs it from the official repositories
 - `mesa` — software OpenGL, needed in virtual machines without 3D acceleration
 
 ## Build and install
@@ -108,7 +108,7 @@ CMake generates the missing protocol headers from `wlr-protocols` and creates co
 
 Run from a TTY or from an SDDM session named `vlswm`. Another config: `vlswm -c /path/to/config`.
 
-`install.sh` also asks whether to install my personal dotfiles from `dots/` (the Neovim, btop and cava configs I use) and enables the `vlswm-theme-watch` user service so btop and cava follow the VLSWM theme. It also asks which AUR helper to use (`paru-bin` or `yay-bin`) and installs `zen-browser-bin` through it. It also asks whether to install my SDDM theme; if yes, it clones `Vlad175cm/vlswm-sddm-theme` into `vlswm-sddm-theme/` and runs its installer.
+`install.sh` also asks whether to install my personal dotfiles from `dots/` (the Neovim, btop and cava configs I use) and enables the `vlswm-theme-watch` user service so btop and cava follow the VLSWM theme. It also asks whether to install my SDDM theme; if yes, it clones `Vlad175cm/vlswm-sddm-theme` into `vlswm-sddm-theme/` and runs its installer.
 
 ### Enable SDDM
 
@@ -154,10 +154,10 @@ record_stop = "SUPER+ALT+S"
 screenshot = "SUPER+SHIFT+A"
 clipboard = "SUPER+SHIFT+V"
 notifications = "SUPER+N"
-zen = "SUPER+Z"                 # app: a key from [commands]
+firefox = "SUPER+Z"             # app: a key from [commands]
 
 [commands]
-zen = "zen-browser"            # any app: name = command
+firefox = "firefox"             # any app: name = command
 record = "$HOME/.local/bin/vlswm-record start"
 record_stop = "$HOME/.local/bin/vlswm-record stop"
 screenshot = "$HOME/.local/bin/vlswm-screenshot"
@@ -274,7 +274,7 @@ Only one notification daemon can own the name: stop `mako`, `dunst` or another d
 
 ## File pickers
 
-GTK apps (Zen, LocalSend, …) open their file dialogs through `xdg-desktop-portal`: vlswm sets `GTK_USE_PORTAL=1` and exports the session environment, so the dialog runs outside the app. The FileChooser portal is routed to `xdg-desktop-portal-termfilechooser`, which opens `yazi` in a `foot` window. `Enter` confirms, `Esc` cancels; the selected path is written back to the app. Saving uses a short path prompt in the terminal.
+GTK apps (Firefox, LocalSend, …) open their file dialogs through `xdg-desktop-portal`: vlswm sets `GTK_USE_PORTAL=1` and exports the session environment, so the dialog runs outside the app. The FileChooser portal is routed to `xdg-desktop-portal-termfilechooser`, which opens `yazi` in a `foot` window. `Enter` confirms, `Esc` cancels; the selected path is written back to the app. Saving uses a short path prompt in the terminal.
 
 `install.sh` installs `~/.config/xdg-desktop-portal/portals.conf`, the termfilechooser config and `yazi-wrapper.sh`. The backend itself is in the AUR; without it the portal falls back to the GTK dialog. After changing the wrapper, restart the portal:
 
@@ -315,7 +315,7 @@ Keys: `q` / `Esc` — quit, `r` — refresh, window resizes are picked up automa
 | `SUPER+T` | black / white theme |
 | `SUPER+SPACE` | switch layout (us / ru) |
 | `SUPER+E` | file manager (yazi in a separate foot window) |
-| `SUPER+Z` | zen-browser |
+| `SUPER+Z` | Firefox |
 | `SUPER+ALT+R` | start screen recording |
 | `SUPER+ALT+S` | stop screen recording |
 | `SUPER+ALT+M` | microphone on / off |
