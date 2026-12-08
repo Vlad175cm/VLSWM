@@ -1,6 +1,7 @@
 #!/bin/bash
 # Append config options introduced by a new release to the user's config.
-# Existing values and custom keys are never touched.
+# Existing values and custom keys are never touched, except the zen -> firefox
+# migration (the old browser key is renamed and its value is preserved).
 #
 # Usage: vlswm-config-merge <old-default> <new-default> <user-config>
 
@@ -13,6 +14,69 @@ user_cfg="${3:-}"
 if [ ! -f "$old_cfg" ] || [ ! -f "$new_cfg" ] || [ ! -f "$user_cfg" ]; then
     exit 0
 fi
+
+backup=""
+
+migrate_zen() {
+    local cfg="$1" tmp
+    if ! grep -qE '^[ \t]*zen[ \t]*=' "$cfg"; then
+        return 0
+    fi
+    # Only migrate configs that came from the release where zen was the default.
+    if ! grep -qE '^[ \t]*zen[ \t]*=' "$old_cfg"; then
+        return 0
+    fi
+
+    tmp=$(mktemp)
+    awk '
+        FNR == NR {
+            if ($0 ~ /^[ \t]*\[/) {
+                s = $0
+                sub(/^[ \t]*\[/, "", s)
+                sub(/\].*$/, "", s)
+                gsub(/[ \t]/, "", s)
+                section = s
+                next
+            }
+            if (section == "keybinds" || section == "commands") {
+                if ($0 ~ /^[ \t]*firefox[ \t]*=/) has[section] = 1
+            }
+            next
+        }
+        {
+            if ($0 ~ /^[ \t]*\[/) {
+                s = $0
+                sub(/^[ \t]*\[/, "", s)
+                sub(/\].*$/, "", s)
+                gsub(/[ \t]/, "", s)
+                section = s
+                print
+                next
+            }
+            if ((section == "keybinds" || section == "commands") &&
+                $0 ~ /^[ \t]*zen[ \t]*=/) {
+                if (has[section]) next
+                if (section == "commands" &&
+                    $0 ~ /^[ \t]*zen[ \t]*=[ \t]*"zen-browser"[ \t]*$/) {
+                    match($0, /^[ \t]*/)
+                    $0 = substr($0, 1, RLENGTH) "firefox = \"firefox\""
+                } else {
+                    sub(/zen/, "firefox")
+                }
+                has[section] = 1
+            }
+            print
+        }
+    ' "$cfg" "$cfg" >"$tmp"
+
+    backup="$cfg.backup.$(date +%Y-%m-%d-%H%M%S)"
+    cp -a "$cfg" "$backup"
+    cat "$tmp" >"$cfg"
+    rm -f "$tmp"
+    echo "Config: migrated zen -> firefox; backup: $backup"
+}
+
+migrate_zen "$user_cfg"
 
 keys() {
     awk '
@@ -84,8 +148,10 @@ if [ ! -s "$block" ]; then
     exit 0
 fi
 
-backup="$user_cfg.backup.$(date +%Y-%m-%d-%H%M%S)"
-cp -a "$user_cfg" "$backup"
+if [ -z "$backup" ]; then
+    backup="$user_cfg.backup.$(date +%Y-%m-%d-%H%M%S)"
+    cp -a "$user_cfg" "$backup"
+fi
 {
     printf '\n# New options added by vlswm-update (%s)\n' "$(date +%F)"
     cat "$block"
