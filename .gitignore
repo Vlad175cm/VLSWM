@@ -4,3 +4,4 @@ build.log
 cmake-build-*/
 compile_commands.json
 vlswm-sddm-theme/
+release.sh

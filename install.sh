@@ -311,6 +311,10 @@ main() {
   echo -e "${YELLOW}Updates:${NC}"
   echo -e "  sudo vlswm-update   # installs the latest GitHub release"
   echo ""
+  echo -e "${YELLOW}Reminder: enable SDDM${NC}"
+  echo -e "  sudo systemctl enable --now sddm.service"
+  echo -e "  Without this, the system boots to a TTY and SDDM will not appear."
+  echo ""
 }
 
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
